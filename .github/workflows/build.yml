@@ -1,11 +1,12 @@
  
+
 name: Build Android APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'PoolOverlayDemo-Android15.zip'
+      - 'PoolOverlayDemo-Android15-v2.zip'
       - '.github/workflows/build.yml'
 
 jobs:
@@ -35,7 +36,7 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip PoolOverlayDemo-Android15.zip -d source
+          unzip PoolOverlayDemo-Android15-v2.zip -d source
           PROJECT_DIR=$(find source -name settings.gradle.kts -print -quit | xargs dirname)
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
@@ -62,4 +63,3 @@ jobs:
         with:
           name: PoolOverlayDemo-APK
           path: '**/build/outputs/apk/debug/*.apk'
-
