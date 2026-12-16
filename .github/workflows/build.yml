@@ -1,4 +1,4 @@
-
+ 
 name: Build Android APK
 
 on:
@@ -34,11 +34,11 @@ jobs:
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project
-        run:
-
-        unzip PoolOverlayDemo-Android15.zip -d source
+        run: |
+          unzip PoolOverlayDemo-Android15.zip -d source
           PROJECT_DIR=$(find source -name settings.gradle.kts -print -quit | xargs dirname)
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
       - name: Fix Java version
         run: |
           python3 - <<'PY'
@@ -62,3 +62,4 @@ jobs:
         with:
           name: PoolOverlayDemo-APK
           path: '**/build/outputs/apk/debug/*.apk'
+
